@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: jackpot
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: root
+    ports:
+      - '127.0.0.1:5432:5432'
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-U', 'root', '-d', 'jackpot']
+      interval: 2s
+      timeout: 3s
+      retries: 15
+  adminer:
+    image: adminer
+    ports:
+      - '127.0.0.1:8080:8080'

@@ -1,0 +1,37 @@
+/* Import Tailwind CSS */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-text antialiased min-h-screen font-space;
+    background-image: radial-gradient(circle at 50% 0%, #1e293b 0%, #0f172a 70%);
+    background-attachment: fixed;
+  }
+
+  /* Remove the default number input arrow buttons */
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  /* Firefox */
+  input[type='number'] {
+    -moz-appearance: textfield;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-surface backdrop-blur-md border border-slate-700/50 shadow-xl;
+  }
+  .glass-panel {
+    @apply bg-slate-800/60 backdrop-blur-lg border border-slate-600/30;
+  }
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}

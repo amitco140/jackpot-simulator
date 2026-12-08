@@ -1,0 +1,14 @@
+# Local credentials, certificates, and database backups
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.dump
+*.sqlite
+*.sqlite3
+
+# TypeScript incremental build metadata
+*.tsbuildinfo
